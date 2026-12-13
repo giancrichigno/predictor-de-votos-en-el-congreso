@@ -198,12 +198,12 @@ if "resultado" in st.session_state:
             order=alt.Order("voto:N", sort="ascending"),
             tooltip=["macrocoalicion", "voto", "cantidad"],
         )
-        .properties(height=280)
+        .properties(height=alt.Step(34))
     )
     st.altair_chart(grafico, width="stretch")
 
     st.subheader("Diputado por diputado")
-    filtro = st.multiselect("Filtrar por macrocoalición", orden)
+    filtro = st.multiselect("Filtrar por macrocoalición", orden, placeholder="Todas")
     tabla = resultado if not filtro else resultado[resultado["macrocoalicion"].isin(filtro)]
     st.dataframe(
         tabla[["diputado", "macrocoalicion", "provincia", "probabilidad", "tasa_afirmativos_recientes"]]
